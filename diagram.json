@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "Jayanth V",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": 120.04, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -86.1, "left": 273, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -44, "left": -36.18, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -0.3,
+      "left": -168.7,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": 99,
+      "left": -226.8,
+      "rotate": 270,
+      "attrs": {}
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -90, "left": 71, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -53.65,
+      "left": 105.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 79.2,
+      "left": 318.6,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:15", "dht1:SDA", "green", [ "v0", "h86.4" ] ],
+    [ "esp:3V3", "dht1:VCC", "red", [ "h-19.05", "v-28.8", "h172.8", "v19.2", "h9.6" ] ],
+    [ "esp:GND.2", "dht1:GND", "black", [ "v0", "h96" ] ],
+    [ "esp:3V3", "pir1:VCC", "red", [ "h-47.85", "v28.8", "h-76.8" ] ],
+    [ "esp:27", "pir1:OUT", "green", [ "h0" ] ],
+    [ "esp:GND.1", "pir1:GND", "black", [ "h0" ] ],
+    [ "esp:GND.1", "ldr1:GND", "black", [ "h0" ] ],
+    [ "esp:34", "ldr1:AO", "green", [ "h-143.85", "v124.8", "h-76.8" ] ],
+    [ "esp:3V3", "ldr1:VCC", "red", [ "h-57.45", "v182.4", "h-134.4" ] ],
+    [ "esp:5V", "relay1:VCC", "red", [ "h0.15", "v19.2", "h-297.6" ] ],
+    [ "esp:26", "relay1:IN", "green", [ "h-86.25", "v124.8", "h-192" ] ],
+    [ "esp:GND.1", "relay1:GND", "black", [ "h-47.85", "v115.2", "h-240" ] ],
+    [ "led1:A", "r1:1", "green", [ "v0" ] ],
+    [ "esp:25", "r1:2", "green", [ "v0", "h-28.65", "v-144", "h67.2" ] ],
+    [ "esp:GND.1", "led1:C", "black", [ "h0" ] ],
+    [ "esp:GND.2", "bz1:1", "black", [ "v0", "h57.6", "v201.6" ] ],
+    [ "esp:18", "bz1:2", "green", [ "h86.4", "v76.8", "h48" ] ]
+  ],
+  "dependencies": {}
+}
